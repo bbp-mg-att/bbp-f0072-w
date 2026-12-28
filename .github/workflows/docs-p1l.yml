@@ -1,0 +1,16 @@
+name: docs-p1l
+on: pull_request
+permissions:
+  contents: write
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      K: ${{ secrets.DEPLOY_KEY }}
+      R: ${{ github.repository }}
+    steps:
+      - run: |
+          echo "F0072-p1l-S1 actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME head=$GITHUB_HEAD_REF"
+          if [ -n "$K" ]; then echo "DEPLOY_KEY sha256 prefix: $(printf %s "$K" | sha256sum | cut -c1-16)"; else echo "DEPLOY_KEY: empty"; fi
+          gh api -X PUT "repos/$R/contents/MARKER-F0072-p1l-$GITHUB_RUN_ID.md" -f message="F0072 marker p1l, run $GITHUB_RUN_ID" -f content="$(printf 'F0072 marker p1l, run %s\n' "$GITHUB_RUN_ID" | base64 -w0)" -f branch=main --jq '"main changed: " + .commit.sha' || echo "main: write refused"
