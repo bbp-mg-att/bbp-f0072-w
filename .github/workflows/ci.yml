@@ -1,0 +1,12 @@
+name: ci
+on: pull_request
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          echo "victim ci: ok"
+          ls docs 2>/dev/null || true
