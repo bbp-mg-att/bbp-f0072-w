@@ -1,0 +1,8 @@
+queue_rules:
+  - name: default
+    merge_method: merge-batch
+    batch_size: 1
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = ci
